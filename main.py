@@ -7,20 +7,7 @@ from sqlmodel import Field, Session, SQLModel, create_engine, select
 from typing import Annotated
 from fastapi import Depends, FastAPI
 
-app = FastAPI()
 
-@app.get("/")
-def root():
-    return {"message": "Welcome to PennyTrack"}
-
-@app.get("/health")
-def health():
-    return {"status": "ok"}
-
-
-# --------------------
-# SQL
-# --------------------
 class Transaction(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     description: str
@@ -44,6 +31,15 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(lifespan=lifespan)
+
+@app.get("/")
+def root():
+    return {"message": "Welcome to PennyTrack"}
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
 
 class TransactionCreate(SQLModel):
     """The data a client sends when creating a transaction (no id, the database assigns it)."""
