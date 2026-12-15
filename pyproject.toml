@@ -1,0 +1,19 @@
+[project]
+name = "csc3131-240279602-cw-simplemoney"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "thuwarahan23", email = "t.nanthasuthan2@newcastle.ac.uk" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.168.1",
+]
+
+[project.scripts]
+csc3131-240279602-cw-simplemoney = "csc3131_240279602_cw_simplemoney:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
