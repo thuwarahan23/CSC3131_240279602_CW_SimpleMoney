@@ -6,3 +6,4 @@
 |---|---|---|---|
 | `main` | — | Stable, deployable code | Active |
 | `feature/transactions` | — | Transaction model and create/list endpoints | [PR #1](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/1) |
+| `feature/tests` | — | Add pytest setup and API tests with isolated test database | [PR #2](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/2) |
