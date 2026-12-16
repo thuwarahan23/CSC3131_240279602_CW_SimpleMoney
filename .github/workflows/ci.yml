@@ -32,3 +32,20 @@ jobs:
 
       - name: Run tests
         run: uv run pytest
+  
+  docker-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t pennytrack:ci .
+
+      # Fail the build if fixable HIGH or CRITICAL vulnerabilities are found
+      - name: Scan image with Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: pennytrack:ci
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
