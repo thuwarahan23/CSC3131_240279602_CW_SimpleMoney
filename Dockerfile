@@ -1,5 +1,10 @@
 FROM python:3.12-slim
 
+# Apply the latest OS security patches that the base image hasn't picked up yet
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/uv
 
 WORKDIR /app
