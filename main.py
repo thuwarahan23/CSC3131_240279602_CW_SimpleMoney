@@ -1,11 +1,9 @@
-from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from datetime import date
-from fastapi import FastAPI
-from sqlmodel import Field, SQLModel, create_engine
-from sqlmodel import Field, Session, SQLModel, create_engine, select
 from typing import Annotated
+
 from fastapi import Depends, FastAPI
+from sqlmodel import Field, Session, SQLModel, create_engine, select
 
 
 class Transaction(SQLModel, table=True):
@@ -15,14 +13,18 @@ class Transaction(SQLModel, table=True):
     category: str
     transaction_date: date
 
+
 engine = create_engine("sqlite:///transactions.db")
+
 
 def get_session():
     """Provide a database session to each request, closing it afterwards."""
     with Session(engine) as session:
         yield session
 
+
 SessionDep = Annotated[Session, Depends(get_session)]
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -30,11 +32,14 @@ async def lifespan(app: FastAPI):
     SQLModel.metadata.create_all(engine)
     yield
 
+
 app = FastAPI(lifespan=lifespan)
+
 
 @app.get("/")
 def root():
     return {"message": "Welcome to PennyTrack"}
+
 
 @app.get("/health")
 def health():
@@ -49,13 +54,15 @@ class TransactionCreate(SQLModel):
     category: str
     transaction_date: date
 
+
 @app.post("/transactions", response_model=Transaction)
 def create_transaction(data: TransactionCreate, session: SessionDep):
     transaction = Transaction.model_validate(data)
-    session.add(transaction)      # stage the new row
-    session.commit()              # write it to the databas
+    session.add(transaction)  # stage the new row
+    session.commit()  # write it to the databas
     session.refresh(transaction)  # reload it so the generated id is included
     return transaction
+
 
 @app.get("/transactions", response_model=list[Transaction])
 def list_transactions(session: SessionDep):
