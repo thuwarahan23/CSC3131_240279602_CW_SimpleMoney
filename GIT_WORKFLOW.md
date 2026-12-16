@@ -9,3 +9,4 @@
 | `feature/tests` | — | Add pytest setup and API tests with isolated test database | [PR #2](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/2) |
 | `feature/ci` | — | Add GitHub Actions CI workflow | [PR #3](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/3) |
 | `feature/linting` | — | Add Ruff lint and format checks to CI | [PR #4](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/4) |
+| `feature/docker` | — | Add Docker containerisation | [PR #5](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/5) |
