@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # Download your repository's code onto the runner
+      - uses: actions/checkout@v4
+
+      # Install uv, with caching so repeat runs are faster
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      # Install the exact versions from uv.lock
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Run tests
+        run: uv run pytest
