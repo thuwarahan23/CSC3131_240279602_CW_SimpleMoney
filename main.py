@@ -14,7 +14,11 @@ class Transaction(SQLModel, table=True):
     transaction_date: date
 
 
-engine = create_engine("sqlite:///transactions.db")
+import os
+
+# Use the DATABASE_URL environment variable if set, otherwise fall back to local SQLite
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///transactions.db")
+engine = create_engine(DATABASE_URL)
 
 
 def get_session():
