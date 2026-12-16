@@ -6,11 +6,11 @@ This is a summary list, not a descriptive list.
 |---|-------------|--------------|----------------------|------------------|
 | 1 | Version control and branching strategy | Git, GitHub | Partly | Feature branches and pull request history, see [GIT_WORKFLOW.md](GIT_WORKFLOW.md) |
 | 2 | Continuous integration | GitHub Actions, pytest | Yes | [.github/workflows/ci.yml](.github/workflows/ci.yml), [tests/](tests/) |
-| 3 | Deployment | Docker | Partly | [Dockerfile.txt](Dockerfile.txt), [.dockerignore](.dockerignore) |
+| 3 | Deployment | Docker, Docker Compose, PostgreSQL | Partly | [Dockerfile.txt](Dockerfile.txt), [docker-compose.yml](docker-compose.yml) |
 | 4 | Maintainability | Ruff | Yes | [pyproject.toml](pyproject.toml) |
-| 5 | Scalability | [ ] | [ ] | [ ] |
+| 5 | Scalability | Docker Compose (not yet scaled) | No | [docker-compose.yml](docker-compose.yml) |
 | 6 | Observability | [ ] | [ ] | [ ] |
-| 7 | Security | [ ] | [ ] | [ ] |
+| 7 | Security | .env secrets file, [.env.example](.env.example) | Yes | [.gitignore](.gitignore), [.env.example](.env.example) |
 
 ---
 
