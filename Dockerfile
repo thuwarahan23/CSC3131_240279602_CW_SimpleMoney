@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 # Apply the latest OS security patches that the base image hasn't picked up yet
 RUN apt-get update \
