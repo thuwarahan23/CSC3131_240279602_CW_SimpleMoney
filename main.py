@@ -37,12 +37,12 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(lifespan=lifespan)
+app = FastAPI(title="Simple Money", lifespan=lifespan)
 
 
 @app.get("/")
 def root():
-    return {"message": "Welcome to PennyTrack"}
+    return {"message": "Welcome to Simple Money"}
 
 
 @app.get("/health")

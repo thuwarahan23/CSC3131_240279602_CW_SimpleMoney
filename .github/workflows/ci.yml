@@ -39,13 +39,13 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Build image
-        run: docker build -t pennytrack:ci .
+        run: docker build -t simplemoney:ci .
 
       # Fail the build if fixable HIGH or CRITICAL vulnerabilities are found
       - name: Scan image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: pennytrack:ci
+          image-ref: simplemoney:ci
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: "1"
