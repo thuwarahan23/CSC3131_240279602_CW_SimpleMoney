@@ -127,6 +127,7 @@ def create_transaction(data: TransactionCreate, session: SessionDep):
     session.add(transaction)
     session.commit()
     session.refresh(transaction)
+    logger.info("transaction created id=%s account=%s", transaction.id, transaction.account_id)
     return transaction
 
 
