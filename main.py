@@ -13,6 +13,29 @@ from sqlmodel import (
     select,
 )
 
+import json
+import logging
+
+
+class JsonFormatter(logging.Formatter):
+    """Write each log record as one JSON line, which is easy for tools to parse."""
+
+    def format(self, record):
+        return json.dumps(
+            {
+                "time": self.formatTime(record),
+                "level": record.levelname,
+                "logger": record.name,
+                "message": record.getMessage(),
+            }
+        )
+
+
+handler = logging.StreamHandler()
+handler.setFormatter(JsonFormatter())
+logger = logging.getLogger("simplemoney")
+logger.addHandler(handler)
+logger.setLevel(logging.INFO)
 
 class Account(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
