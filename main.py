@@ -1,9 +1,13 @@
+import json
+import logging
 import os
 from contextlib import asynccontextmanager
 from datetime import date
 from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Query
+from prometheus_client import Counter
+from prometheus_fastapi_instrumentator import Instrumentator
 from sqlmodel import (
     Field,
     Session,
@@ -13,10 +17,6 @@ from sqlmodel import (
     select,
 )
 
-import json
-import logging
-from prometheus_client import Counter
-from prometheus_fastapi_instrumentator import Instrumentator
 
 class JsonFormatter(logging.Formatter):
     """Write each log record as one JSON line, which is easy for tools to parse."""
@@ -37,6 +37,7 @@ handler.setFormatter(JsonFormatter())
 logger = logging.getLogger("simplemoney")
 logger.addHandler(handler)
 logger.setLevel(logging.INFO)
+
 
 class Account(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
@@ -91,7 +92,10 @@ app = FastAPI(title="Simple Money", lifespan=lifespan)
 
 Instrumentator().instrument(app).expose(app)
 
-TRANSACTIONS_CREATED = Counter("simplemoney_transactions_created_total", "Transactions created")
+TRANSACTIONS_CREATED = Counter(
+    "simplemoney_transactions_created_total", "Transactions created"
+)
+
 
 def get_session():
     """Provide a database session to each request, closing it afterwards."""
@@ -131,7 +135,9 @@ def create_transaction(data: TransactionCreate, session: SessionDep):
     session.add(transaction)
     session.commit()
     session.refresh(transaction)
-    logger.info("transaction created id=%s account=%s", transaction.id, transaction.account_id)
+    logger.info(
+        "transaction created id=%s account=%s", transaction.id, transaction.account_id
+    )
     TRANSACTIONS_CREATED.inc()
     return transaction
 
@@ -214,6 +220,7 @@ def monthly_summary(
     )
     rows = session.exec(statement).all()
     return [{"category": name, "total_pence": total} for name, total in rows]
+
 
 def test_metrics_endpoint(client):
     assert client.get("/metrics").status_code == 200
