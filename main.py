@@ -46,6 +46,11 @@ class TransactionCreate(SQLModel):
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///transactions.db")
 engine = create_engine(DATABASE_URL)
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    SQLModel.metadata.create_all(engine)
+    yield
+
 app = FastAPI(title="Simple Money", lifespan=lifespan)
 
 def get_session():
