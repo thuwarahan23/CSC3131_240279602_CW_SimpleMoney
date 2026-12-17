@@ -1,11 +1,17 @@
+import os
 from contextlib import asynccontextmanager
 from datetime import date
 from typing import Annotated, Literal
-import os
-from fastapi import Depends, FastAPI, HTTPException, Query
-from sqlmodel import Field, Session, SQLModel, create_engine, select, create_engine, func
 
-from datetime import date
+from fastapi import Depends, FastAPI, HTTPException, Query
+from sqlmodel import (
+    Field,
+    Session,
+    SQLModel,
+    create_engine,
+    func,
+    select,
+)
 
 
 class Account(SQLModel, table=True):
@@ -14,17 +20,21 @@ class Account(SQLModel, table=True):
     account_type: str  # "current" or "savings"
     opening_balance_pence: int = 0
 
+
 class AccountCreate(SQLModel):
     name: str
     account_type: Literal["current", "savings"]
     opening_balance_pence: int = 0
 
+
 class Category(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     name: str = Field(unique=True)
 
+
 class CategoryCreate(SQLModel):
     name: str
+
 
 class Transaction(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
@@ -33,6 +43,7 @@ class Transaction(SQLModel, table=True):
     transaction_date: date
     account_id: int = Field(foreign_key="account.id")
     category_id: int = Field(foreign_key="category.id")
+
 
 class TransactionCreate(SQLModel):
     description: str
@@ -46,19 +57,24 @@ class TransactionCreate(SQLModel):
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///transactions.db")
 engine = create_engine(DATABASE_URL)
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     SQLModel.metadata.create_all(engine)
     yield
 
+
 app = FastAPI(title="Simple Money", lifespan=lifespan)
+
 
 def get_session():
     """Provide a database session to each request, closing it afterwards."""
     with Session(engine) as session:
         yield session
 
+
 SessionDep = Annotated[Session, Depends(get_session)]
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -66,13 +82,16 @@ async def lifespan(app: FastAPI):
     SQLModel.metadata.create_all(engine)
     yield
 
+
 @app.get("/")
 def root():
     return {"message": "Welcome to Simple Money"}
 
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
 
 # Transactions
 @app.post("/transactions", response_model=Transaction)
@@ -88,9 +107,11 @@ def create_transaction(data: TransactionCreate, session: SessionDep):
     session.refresh(transaction)
     return transaction
 
+
 @app.get("/transactions", response_model=list[Transaction])
 def list_transactions(session: SessionDep):
     return session.exec(select(Transaction)).all()
+
 
 # Categories
 @app.post("/categories", response_model=Category)
@@ -109,6 +130,7 @@ def create_category(data: CategoryCreate, session: SessionDep):
 def list_categories(session: SessionDep):
     return session.exec(select(Category)).all()
 
+
 # Accounts
 @app.post("/accounts", response_model=Account)
 def create_account(data: AccountCreate, session: SessionDep):
@@ -122,6 +144,7 @@ def create_account(data: AccountCreate, session: SessionDep):
 @app.get("/accounts", response_model=list[Account])
 def list_accounts(session: SessionDep):
     return session.exec(select(Account)).all()
+
 
 # Balance
 @app.get("/accounts/{account_id}/balance")
@@ -139,15 +162,19 @@ def get_balance(account_id: int, session: SessionDep):
         "balance_pence": account.opening_balance_pence + total,
     }
 
+
 # Monthly Summary
 @app.get("/summary")
 def monthly_summary(
     session: SessionDep,
-    month: str = Query(pattern=r"^\d{4}-(0[1-9]|1[0-2])$", examples=["2026-12"]),):
+    month: str = Query(pattern=r"^\d{4}-(0[1-9]|1[0-2])$", examples=["2026-12"]),
+):
     # "2026-12" -> start 2026-12-01, end 2027-01-01 (exclusive)
     year, month_number = (int(part) for part in month.split("-"))
     start = date(year, month_number, 1)
-    end = date(year + 1, 1, 1) if month_number == 12 else date(year, month_number + 1, 1)
+    end = (
+        date(year + 1, 1, 1) if month_number == 12 else date(year, month_number + 1, 1)
+    )
 
     statement = (
         select(Category.name, func.sum(Transaction.amount_pence))
