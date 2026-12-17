@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi[standard]>=0.168.1",
     "psycopg[binary]>=3.3.10",
     "sqlmodel>=0.0.50",
@@ -31,3 +32,5 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["."]
 
+[tool.ruff]
+extend-exclude = ["migrations"]

@@ -21,6 +21,11 @@ jobs:
       # Install the exact versions from uv.lock
       - name: Install dependencies
         run: uv sync --locked
+              # Fail the build if the migrations can't be applied to a fresh database
+      - name: Check migrations apply
+        run: uv run alembic upgrade head
+        env:
+          DATABASE_URL: sqlite:///ci_check.db
 
       # Check for common mistakes and style problems
       - name: Lint
