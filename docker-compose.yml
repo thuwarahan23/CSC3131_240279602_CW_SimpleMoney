@@ -45,6 +45,7 @@ services:
 
   api:
     build: .
+    image: simplemoney
     ports:
       - "8000:8000"
     environment:
@@ -57,3 +58,4 @@ services:
 
 volumes:
   pgdata:
+  grafana_data:
