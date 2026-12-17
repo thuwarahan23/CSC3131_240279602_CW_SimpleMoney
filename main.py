@@ -15,7 +15,8 @@ from sqlmodel import (
 
 import json
 import logging
-
+from prometheus_client import Counter
+from prometheus_fastapi_instrumentator import Instrumentator
 
 class JsonFormatter(logging.Formatter):
     """Write each log record as one JSON line, which is easy for tools to parse."""
@@ -88,6 +89,9 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Simple Money", lifespan=lifespan)
 
+Instrumentator().instrument(app).expose(app)
+
+TRANSACTIONS_CREATED = Counter("simplemoney_transactions_created_total", "Transactions created")
 
 def get_session():
     """Provide a database session to each request, closing it afterwards."""
@@ -128,6 +132,7 @@ def create_transaction(data: TransactionCreate, session: SessionDep):
     session.commit()
     session.refresh(transaction)
     logger.info("transaction created id=%s account=%s", transaction.id, transaction.account_id)
+    TRANSACTIONS_CREATED.inc()
     return transaction
 
 
