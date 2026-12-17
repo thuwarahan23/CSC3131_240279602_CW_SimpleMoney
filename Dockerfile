@@ -14,7 +14,8 @@ RUN uv sync --locked --no-dev --no-install-project
 
 ENV PATH="/app/.venv/bin:$PATH"
 
-COPY main.py ./
+COPY main.py alembic.ini ./
+COPY migrations ./migrations
 
 EXPOSE 8000
 
