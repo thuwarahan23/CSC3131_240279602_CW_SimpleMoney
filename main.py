@@ -214,3 +214,6 @@ def monthly_summary(
     )
     rows = session.exec(statement).all()
     return [{"category": name, "total_pence": total} for name, total in rows]
+
+def test_metrics_endpoint(client):
+    assert client.get("/metrics").status_code == 200
