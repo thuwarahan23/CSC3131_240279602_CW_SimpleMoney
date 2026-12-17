@@ -9,7 +9,7 @@ This is a summary list, not a descriptive list.
 | 3 | Deployment | Docker, Docker Compose, PostgreSQL | Partly | [Dockerfile.txt](Dockerfile.txt), [docker-compose.yml](docker-compose.yml) |
 | 4 | Maintainability | Ruff | Yes | [pyproject.toml](pyproject.toml) |
 | 5 | Scalability | Docker Compose (not yet scaled) | No | [docker-compose.yml](docker-compose.yml) |
-| 6 | Observability | [ ] | [ ] | [ ] |
+| 6 | Observability | Prometheus, Grafana, structured JSON logging, /health endpoint | Yes | [main.py](main.py), [monitoring/](monitoring/), [docker-compose.yml](docker-compose.yml) |
 | 7 | Security | Dependabot, CodeQL, Trivy, and secret scanning [.env.example](.env.example) | Yes | [.github/dependabot.yml](.github/dependabot.yml), [.github/workflows/codeql.yml](.github/workflows/codeql.yml), [ci.yml](ci.yml) |
 
 ---
