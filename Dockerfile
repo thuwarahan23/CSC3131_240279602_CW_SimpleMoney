@@ -17,7 +17,7 @@ ENV PATH="/app/.venv/bin:$PATH"
 COPY main.py alembic.ini ./
 COPY migrations ./migrations
 
-EXPOSE 8000
+EXPOSE 80
 
 # Start the API, listening on all network interfaces
-CMD ["fastapi", "run", "main.py", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["fastapi", "run", "main.py", "--host", "0.0.0.0", "--port", "80"]
