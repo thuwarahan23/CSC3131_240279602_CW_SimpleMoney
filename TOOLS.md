@@ -6,7 +6,7 @@ This is a summary list, not a descriptive list.
 |---|-------------|--------------|----------------------|------------------|
 | 1 | Version control and branching strategy | Git, GitHub | Partly | Feature branches and pull request history, see [GIT_WORKFLOW.md](GIT_WORKFLOW.md) |
 | 2 | Continuous integration | GitHub Actions, pytest | Yes | [.github/workflows/ci.yml](.github/workflows/ci.yml), [tests/](tests/) |
-| 3 | Deployment | Docker, Docker Compose, PostgreSQL | Partly | [Dockerfile.txt](Dockerfile.txt), [docker-compose.yml](docker-compose.yml) |
+| 3 | Deployment | Docker, Docker Compose, PostgreSQL, GHCR | Partly | [Dockerfile.txt](Dockerfile.txt), [docker-compose.yml](docker-compose.yml), [.github/workflows/publish.yml](.github/workflows/publish.yml) |
 | 4 | Maintainability | Ruff | Yes | [pyproject.toml](pyproject.toml) |
 | 5 | Scalability | Docker Compose (not yet scaled) | No | [docker-compose.yml](docker-compose.yml) |
 | 6 | Observability | Prometheus, Grafana, structured JSON logging, /health endpoint | Yes | [main.py](main.py), [monitoring/](monitoring/), [docker-compose.yml](docker-compose.yml) |
