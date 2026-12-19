@@ -39,3 +39,33 @@ jobs:
             ${{ env.IMAGE }}:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
+  
+  deploy:
+    name: Deploy to Azure
+    needs: publish
+    # Skipped when the DEPLOY_ENABLED repository variable is not "true"
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    permissions: {}  # this job needs no access to the repository
+    env:
+      APP_URL: https://app-c4027960-ccccf3hmcnfsfpcv.uksouth-01.azurewebsites.net
+    steps:
+      # Azure pulls the newly published image when this URL is called
+      - name: Tell App Service to pull the new image
+        env:
+          AZURE_WEBHOOK_URL: ${{ secrets.AZURE_WEBHOOK_URL }}
+        run: curl --fail --silent --show-error -X POST "$AZURE_WEBHOOK_URL"
+
+      # Check the site comes back healthy (up to about 5 minutes)
+      - name: Wait for the app to respond
+        run: |
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent "$APP_URL/health"; then
+              echo "App is healthy"
+              exit 0
+            fi
+            echo "Attempt $attempt: not ready, waiting 15 seconds"
+            sleep 15
+          done
+          echo "App did not become healthy in time"
+          exit 1
