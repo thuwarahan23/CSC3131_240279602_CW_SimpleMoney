@@ -115,7 +115,9 @@ async def lifespan(app: FastAPI):
 
 @app.get("/")
 def root():
-    return {"message": "Welcome to Simple Money, Version check 1.0 - Check if deploy worked"}
+    return {
+        "message": "Welcome to Simple Money, Version check 1.0 - Check if deploy worked"
+    }
 
 
 @app.get("/health")
