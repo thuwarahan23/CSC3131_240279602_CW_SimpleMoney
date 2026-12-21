@@ -37,7 +37,7 @@ jobs:
 
       - name: Run tests
         run: uv run pytest
-  
+
   docker-scan:
     runs-on: ubuntu-latest
     steps:

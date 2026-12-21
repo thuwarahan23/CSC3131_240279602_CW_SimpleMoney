@@ -39,7 +39,7 @@ jobs:
             ${{ env.IMAGE }}:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
-  
+
   deploy:
     name: Deploy to Azure
     needs: publish

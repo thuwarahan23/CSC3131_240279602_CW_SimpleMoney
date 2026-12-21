@@ -13,5 +13,3 @@
 | `feature/postgres` | — | Add Postgres and Docker Compose setup | [PR #6](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/6) |
 | `feature/security` | — | Add automated security scanning | [PR #7](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/7) |
 | `feature/accounts-categories` | — | Add accounts, categories and monthly summary | [PR #14](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/14) |
-
-
