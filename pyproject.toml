@@ -19,7 +19,7 @@ dependencies = [
 csc3131-240279602-cw-simplemoney = "csc3131_240279602_cw_simplemoney:main"
 
 [build-system]
-requires = ["uv_build>=0.13.1,<0.14.0"]
+requires = ["uv_build>=0.13.1,<0.15.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
