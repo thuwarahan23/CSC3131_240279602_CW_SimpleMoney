@@ -54,7 +54,7 @@ services:
       db:
         condition: service_healthy  # wait until Postgres is ready
       migrate:
-        condition: service_completed_successfully  
+        condition: service_completed_successfully
 
 volumes:
   pgdata:

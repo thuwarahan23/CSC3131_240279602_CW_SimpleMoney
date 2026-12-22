@@ -23,5 +23,3 @@ List every tool you wanted to use but couldn't because of different circumstance
 | [ ] | [ ] | [ ] |
 
 ---
-
-
