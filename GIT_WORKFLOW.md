@@ -5,11 +5,12 @@
 | Branch | Repository URL (if different) | Purpose | Status / PR |
 |---|---|---|---|
 | `main` | — | Stable, deployable code | Active |
-| `feature/transactions` | — | Transaction model and create/list endpoints | [PR #1](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/1) |
-| `feature/tests` | — | Add pytest setup and API tests with isolated test database | [PR #2](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/2) |
-| `feature/ci` | — | Add GitHub Actions CI workflow | [PR #3](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/3) |
-| `feature/linting` | — | Add Ruff lint and format checks to CI | [PR #4](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/4) |
-| `feature/docker` | — | Add Docker containerisation | [PR #5](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/5) |
-| `feature/postgres` | — | Add Postgres and Docker Compose setup | [PR #6](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/6) |
-| `feature/security` | — | Add automated security scanning | [PR #7](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/7) |
-| `feature/accounts-categories` | — | Add accounts, categories and monthly summary | [PR #14](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/14) |
+
+## Merged branches
+
+| Branch | Repository URL (if different) | Purpose | Status / PR |
+|---|---|---|---|
+| `feature/ci` | — | GitHub Actions CI workflow | Merged ([PR #3](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/3)) |
+| `feature/security` | — | Automated security scanning (CodeQL, Dependabot, Trivy) | Merged ([PR #7](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/7)) |
+| `feature/accounts-categories` | — | Accounts, categories, and monthly summary | Merged ([PR #14](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/14)) |
+| `feature/nginx` | — | Nginx reverse proxy, 3 API replicas, `/metrics` 403, k6 load test | Merged ([PR #30](https://github.com/thuwarahan23/CSC3131_240279602_CW_SimpleMoney/pull/30)) |
